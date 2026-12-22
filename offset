@@ -5,7 +5,7 @@
   "updated": "2026-12-22",
   "note": "ค่าโปร LINE Rangers สำหรับแอป 212 X CHEAT (โหลดอัตโนมัติจาก GitHub) - แก้ไฟล์นี้แล้วอัปเดตเกมไม่ต้องลง APK ใหม่",
   "native": {
-    "version": 71,
+    "version": 72,
     "file": "scen",
     "arm64": { "offset": 0, "size": 397968, "sha256": "5bed3dadf45d1ee70dbafd315bdd73d5b0e731a6dd46f7193d53925c86fda621" },
     "x86_64": { "offset": 397968, "size": 382048, "sha256": "c71d685dccc97b618bf0eb3b5b4cd73ef814fe953929943e703668fde8528cfa" }
