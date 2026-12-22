@@ -272,12 +272,13 @@ def dump_config(cfg):
         n = cfg["native"]
         L.append('  "native": {')
         L.append('    "version": %d,' % int(n["version"]))
+        L.append('    "file": %s,' % json.dumps(n.get("file", "scen")))
         a = n["arm64"]
-        L.append('    "arm64": { "file": %s, "size": %d, "sha256": %s },' % (
-            json.dumps(a.get("file", "bin/fast_arm64")), int(a["size"]), json.dumps(a["sha256"])))
+        L.append('    "arm64": { "offset": %d, "size": %d, "sha256": %s },' % (
+            int(a.get("offset", 0)), int(a["size"]), json.dumps(a["sha256"])))
         x = n["x86_64"]
-        L.append('    "x86_64": { "file": %s, "size": %d, "sha256": %s }' % (
-            json.dumps(x.get("file", "bin/fast_x86_64")), int(x["size"]), json.dumps(x["sha256"])))
+        L.append('    "x86_64": { "offset": %d, "size": %d, "sha256": %s }' % (
+            int(x.get("offset", 0)), int(x["size"]), json.dumps(x["sha256"])))
         L.append('  },')
     f = cfg["flags"]
     L.append('  "flags": { "rva": "%s", "version": %d },' % (h32(f["rva"]), f["version"]))

@@ -5,9 +5,8 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 
 | ไฟล์ | ใช้ทำอะไร |
 |---|---|
-| `config.json` | **ค่าโปรทั้งหมด** (RVA / ON word / OFF word / hook slots / speed) + sha256 ของตัว patcher — แก้ไฟล์นี้แล้วอัปเดตเกม **ไม่ต้อง build APK ใหม่** |
-| `bin/fast_arm64` | ตัว patcher สำหรับมือถือ ARM64 (โทรศัพท์ Android ทั่วไป) |
-| `bin/fast_x86_64` | ตัว patcher สำหรับ Emulator x86_64 (MuMu / LDPlayer) |
+| `config.json` | **ค่าโปรทั้งหมด** (RVA / ON word / OFF word / hook slots / speed) + offset/size/sha256 ของตัว patcher — แก้ไฟล์นี้แล้วอัปเดตเกม **ไม่ต้อง build APK ใหม่** |
+| `scen` | ตัว patcher **ทั้ง 2 สถาปัตยกรรมรวมในไฟล์เดียว**: `fast_arm64` (มือถือ ARM64) อยู่ offset `0` ขนาด 397,968 B แล้วต่อด้วย `fast_x86_64` (Emulator x86_64: MuMu / LDPlayer) ที่ offset `397968` ขนาด 382,048 B (รวม 780,016 B) — แอปดาวน์โหลดครั้งเดียวแล้วตัด slice ตาม `config.json` |
 | `finder/` | วิธีสแกนค่าจาก `libgame.so` ใหม่ (`find_values.py` + คู่มือ + site notes) |
 | `libs.7z` | libgame.so ตัวเดิมสำหรับปุ่ม "ลง LIB" (ของเดิม) |
 | `V.txt` | เวอร์ชัน (ของเดิม) |
@@ -16,8 +15,9 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 
 1. ตอนเปิดแอป (`MainActivity`) จะดาวน์โหลด `config.json` จาก repo นี้ (มี mirror 5 ตัว: raw.githubusercontent,
    github/raw, jsdelivr, raw.gitmirror, ghfast) แล้วตรวจสอบความถูกต้อง + แคชไว้ในเครื่อง (`pon_config.json`)
-2. ต่อจากนั้นดาวน์โหลดตัว patcher ตามสถาปัตยกรรมเครื่อง (`bin/fast_arm64` หรือ `bin/fast_x86_64`),
-   ตรวจ `size` + `sha256` ให้ตรงกับหัวข้อ `native` ใน `config.json`, แคชไว้ในเครื่อง (`pon_fast_arm64` / `pon_fast_x86_64`)
+2. ต่อจากนั้นดาวน์โหลดไฟล์ `scen` (ครั้งเดียวได้ทั้ง 2 สถาปัตยกรรม), ตัด slice ของเครื่องตัวเองตาม
+   `offset` + `size` ในหัวข้อ `native` ของ `config.json`, ตรวจ ELF magic + `sha256` แล้วแคชไว้ในเครื่อง
+   (`pon_fast_arm64` / `pon_fast_x86_64`); เก็บ `scen` ที่ตรวจแล้วไว้ที่ `pon_scen`
 3. ตอน START HACK แอปเขียนค่าที่โหลดไว้เป็นไฟล์ directive (`pon_cfg.txt`) แล้วส่งให้ตัว patcher
    (`/data/local/tmp/pon_fast`) ผ่าน `-c /data/local/tmp/pon_cfg.txt`
 4. ตัว patcher ใช้ตารางจาก `config.json` (ตาราง built-in 12.4.5 ในตัว patcher เป็นแค่ fallback)
@@ -43,11 +43,11 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 5. ผู้ใช้แอปแค่ปิด-เปิดแอปใหม่ (ต้องมีเน็ต) แอปจะดึง `config.json` ใหม่เอง — **ไม่ต้องลง APK ใหม่**
 
 > ถ้า finder ฟ้อง `CAVES` / `FLAGS` ไม่ผ่าน, มี `MISS`/`AMBIG` ที่แก้ไม่ได้, หรือต้องเปลี่ยนรูป stub/ฟีเจอร์ใหม่
-> → ต้องแก้ตัว patcher (`fast.cpp`) แล้ว build `bin/fast_*` ใหม่ + อัปเดต `native` (ดูหัวข้อถัดไป)
+> → ต้องแก้ตัว patcher (`fast.cpp`) แล้ว build ใหม่ + อัปเดต `scen`/`native` (ดูหัวข้อถัดไป)
 
 ## อัปเดตตัว patcher (แก้ `fast.cpp` / เปลี่ยนฟีเจอร์)
 
-ไม่ต้อง build APK ใหม่เหมือนกัน — อัปเดตแค่ `bin/` + `config.json`:
+ไม่ต้อง build APK ใหม่เหมือนกัน — อัปเดตแค่ `scen` + `config.json`:
 
 1. แก้ `app/src/main/cpp/fast.cpp` แล้ว build `fast_arm64` / `fast_x86_64` (NDK r27c, ดู `.tmp_re` / skill `linerangers-patch-values`)
 2. รันบนเครื่องคอม (ที่ repo):
@@ -56,9 +56,10 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
    python .tmp_re/gen_remote_config.py
    ```
 
-   สคริปต์จะคัดลอก `app/native_bin/fast_*` → `github/bin/fast_*`, คำนวณ `size` + `sha256` ใหม่,
-   อัปเดต `native.version` ตาม `versionCode` ใน `app/build.gradle` แล้วเขียน `github/config.json`
-3. อัปโหลด `bin/fast_arm64`, `bin/fast_x86_64`, `config.json` ขึ้น repo (branch `main`)
+   สคริปต์จะรวม `app/native_bin/fast_arm64` + `fast_x86_64` เป็นไฟล์ `github/scen` ใหม่,
+   คำนวณ `offset` + `size` + `sha256` ใหม่, อัปเดต `native.version` ตาม `versionCode` ใน
+   `app/build.gradle` แล้วเขียน `github/config.json`
+3. อัปโหลด `scen` และ `config.json` ขึ้น repo (branch `main`)
 4. ผู้ใช้แอปปิด-เปิดแอปใหม่ → แอปดาวน์โหลด config ใหม่ + เห็น `native.version` เปลี่ยน → ดาวน์โหลด binary ใหม่
    (ตรวจ sha256) แล้ว push ไป `/data/local/tmp/pon_fast` เอง
 
@@ -72,10 +73,11 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
   "game": "12.4.5",             // เวอร์ชันเกมที่ค่านี้ใช้ (โชว์ในแอป)
   "lib_md5": "6f4d...",         // md5 ของ libgame.so ที่ตรวจแล้ว (ข้อมูลอ้างอิง)
   "updated": "2026-12-22",
-  "native": {                   // ตัว patcher ที่แอปดาวน์โหลด (v67)
-    "version": 67,              // เปลี่ยนเมื่อตัว patcher เปลี่ยน (แอปจะดึง binary ใหม่)
-    "arm64":  { "file": "bin/fast_arm64",  "size": 397968, "sha256": "5bed3d..." },
-    "x86_64": { "file": "bin/fast_x86_64", "size": 382048, "sha256": "c71d68..." }
+  "native": {                   // ตัว patcher ที่แอปดาวน์โหลด (v68: รวมในไฟล์ scen)
+    "version": 68,              // เปลี่ยนเมื่อตัว patcher เปลี่ยน (แอปจะดึง scen ใหม่)
+    "file": "scen",             // ไฟล์เดียวที่มีทั้ง 2 สถาปัตยกรรม
+    "arm64":  { "offset": 0,      "size": 397968, "sha256": "5bed3d..." },  // fast_arm64
+    "x86_64": { "offset": 397968, "size": 382048, "sha256": "c71d68..." }   // fast_x86_64
   },
   "flags": { "rva": "0x01f59d00", "version": 6 },   // หน้าตัวแปรธง (data-flag page) ของ trampoline
   "speed": {
@@ -120,15 +122,15 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 - `tramp` / `legacyTramp` ต้องอยู่ในช่วง cave ที่แอปรองรับ (ดูด้านบน) และ `hooks` มีได้ไม่เกิน 56 slot
 - `speed.words` ต้องมี 5 ค่า (ตรงกับสไลเดอร์ 1-5 ในเมนู)
 - อย่าแก้ `features` ให้หายไปถ้ายังมี `hooks` ของ id นั้นอยู่
-- `native` ห้ามลบ และ `sha256` ต้องตรงกับไฟล์ใน `bin/` เป๊ะ ๆ (ถ้าไม่ตรงแอปจะไม่ยอมรันตัว patcher) — ถ้าเปลี่ยน binary ต้องรัน `gen_remote_config.py` ใหม่เสมอ
+- `native` ห้ามลบ และ `offset`/`size`/`sha256` ต้องตรงกับ slice ในไฟล์ `scen` เป๊ะ ๆ (ถ้าไม่ตรงแอปจะไม่ยอมรันตัว patcher) — ถ้าเปลี่ยน binary ต้องรัน `gen_remote_config.py` ใหม่เสมอ
 
 ## ตรวจสอบ / แก้ปัญหา
 
 - แอปไม่เปลี่ยนค่าใหม่: ต้องมีอินเทอร์เน็ตตอนเปิดแอป, ลองปิด-เปิดแอปใหม่ (แอปจะลอง mirror ทั้ง 5 ตัว)
-- ขึ้น "โหลดตัว patcher จาก GitHub ไม่สำเร็จ": เช็คว่า `bin/fast_arm64` (หรือ `bin/fast_x86_64`) มีอยู่จริงใน repo,
-  `native.size` / `native.sha256` ตรงกับไฟล์ และ `native.version` ถูกแก้ขึ้น
-- ดู logcat: `adb logcat -s PonCfg` (จะเห็น `config ok game=... native=67`, `native ok bin/fast_arm64 ...`
-  หรือ `config failed ... -> reason`, `native failed ... -> reason`)
+- ขึ้น "โหลดตัว patcher จาก GitHub ไม่สำเร็จ": เช็คว่าไฟล์ `scen` มีอยู่จริงใน repo และยาวพอ,
+  `native.arm64/x86_64` (`offset`/`size`/`sha256`) ตรงกับ slice ใน `scen`, และ `native.version` ถูกแก้ขึ้น
+- ดู logcat: `adb logcat -s PonCfg` (จะเห็น `config ok game=... native=68`, `scen ok scen ...`, `native ok scen@...`
+  หรือ `config failed ... -> reason`, `scen failed ... -> reason`, `native extract failed: ...`)
 - ทดสอบไฟล์ config แบบไม่ต้องเปิดเกม (บนคอม):
   `python .tmp_re/remote_cfg_model.py` (สร้างไฟล์ directive) แล้วรัน `test_cfgparse.exe` — หรือดู `finder/README.md`
 - ถ้า config ผิดรูปแบบ แอปจะไม่ใช้ไฟล์นั้น (ใช้แคชเดิมถ้ามี) — แก้ไฟล์แล้วเปิดแอปใหม่
