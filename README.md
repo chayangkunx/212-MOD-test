@@ -5,22 +5,22 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 
 | ไฟล์ | ใช้ทำอะไร |
 |---|---|
-| `config.json` | **ค่าโปรทั้งหมด** (RVA / ON word / OFF word / hook slots / speed) + offset/size/sha256 ของตัว patcher — แก้ไฟล์นี้แล้วอัปเดตเกม **ไม่ต้อง build APK ใหม่** |
-| `scen` | ตัว patcher **ทั้ง 2 สถาปัตยกรรมรวมในไฟล์เดียว**: `fast_arm64` (มือถือ ARM64) อยู่ offset `0` ขนาด 397,968 B แล้วต่อด้วย `fast_x86_64` (Emulator x86_64: MuMu / LDPlayer) ที่ offset `397968` ขนาด 382,048 B (รวม 780,016 B) — แอปดาวน์โหลดครั้งเดียวแล้วตัด slice ตาม `config.json` |
+| `offset` | **ค่าโปรทั้งหมด** (เนื้อหาเป็น JSON — เดิมชื่อ `config.json`, เปลี่ยนชื่อเป็น `offset` ใน v69) (RVA / ON word / OFF word / hook slots / speed) + offset/size/sha256 ของตัว patcher — แก้ไฟล์นี้แล้วอัปเดตเกม **ไม่ต้อง build APK ใหม่** |
+| `scen` | ตัว patcher **ทั้ง 2 สถาปัตยกรรมรวมในไฟล์เดียว**: `fast_arm64` (มือถือ ARM64) อยู่ offset `0` ขนาด 397,968 B แล้วต่อด้วย `fast_x86_64` (Emulator x86_64: MuMu / LDPlayer) ที่ offset `397968` ขนาด 382,048 B (รวม 780,016 B) — แอปดาวน์โหลดครั้งเดียวแล้วตัด slice ตาม `offset` |
 | `finder/` | วิธีสแกนค่าจาก `libgame.so` ใหม่ (`find_values.py` + คู่มือ + site notes) |
 | `libs.7z` | libgame.so ตัวเดิมสำหรับปุ่ม "ลง LIB" (ของเดิม) |
 | `V.txt` | เวอร์ชัน (ของเดิม) |
 
 ## แอปทำงานยังไง
 
-1. ตอนเปิดแอป (`MainActivity`) จะดาวน์โหลด `config.json` จาก repo นี้ (มี mirror 5 ตัว: raw.githubusercontent,
+1. ตอนเปิดแอป (`MainActivity`) จะดาวน์โหลด `offset` จาก repo นี้ (มี mirror 5 ตัว: raw.githubusercontent,
    github/raw, jsdelivr, raw.gitmirror, ghfast) แล้วตรวจสอบความถูกต้อง + แคชไว้ในเครื่อง (`pon_config.json`)
 2. ต่อจากนั้นดาวน์โหลดไฟล์ `scen` (ครั้งเดียวได้ทั้ง 2 สถาปัตยกรรม), ตัด slice ของเครื่องตัวเองตาม
-   `offset` + `size` ในหัวข้อ `native` ของ `config.json`, ตรวจ ELF magic + `sha256` แล้วแคชไว้ในเครื่อง
+   `offset` + `size` ในหัวข้อ `native` ของไฟล์ `offset`, ตรวจ ELF magic + `sha256` แล้วแคชไว้ในเครื่อง
    (`pon_fast_arm64` / `pon_fast_x86_64`); เก็บ `scen` ที่ตรวจแล้วไว้ที่ `pon_scen`
 3. ตอน START HACK แอปเขียนค่าที่โหลดไว้เป็นไฟล์ directive (`pon_cfg.txt`) แล้วส่งให้ตัว patcher
    (`/data/local/tmp/pon_fast`) ผ่าน `-c /data/local/tmp/pon_cfg.txt`
-4. ตัว patcher ใช้ตารางจาก `config.json` (ตาราง built-in 12.4.5 ในตัว patcher เป็นแค่ fallback)
+4. ตัว patcher ใช้ตารางจาก `offset` (ตาราง built-in 12.4.5 ในตัว patcher เป็นแค่ fallback)
 5. หน้าแรกของแอปจะโชว์ `ค่าโปร <game> (GitHub)` เมื่อโหลด config สำเร็จ
 
 > ต้องมีอินเทอร์เน็ตตอนเปิดแอปครั้งแรก (หรือเมื่อมี config/patcher เวอร์ชันใหม่บน GitHub) — หลังจากนั้นแคชในเครื่องใช้ได้แบบออฟไลน์
@@ -28,26 +28,26 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 ## อัปเดตตอนเกมอัปเดต (ไม่ต้อง build APK)
 
 1. ดึง `libgame.so` ใหม่จาก APK ของเกม (ดู `finder/README.md` หัวข้อ "Get the new libgame.so")
-2. รัน finder โดยใช้ `config.json` ปัจจุบันเป็นฐาน:
+2. รัน finder โดยใช้ `offset` ปัจจุบันเป็นฐาน:
 
    ```bash
-   python finder/find_values.py libgame_new.so --config config.json --out-config config_new.json --game 12.5.0
+   python finder/find_values.py libgame_new.so --config offset --out-config offset_new.json --game 12.5.0
    ```
 
    ต้องได้ `FOUND_OK=28/28`, `CAVES: ... usable`, `FLAGS: ... OK` (exit code 0)
-   แล้วจะได้ไฟล์ `config_new.json` ที่อัปเดต RVA / ON / OFF / hook / speed ให้อัตโนมัติ
+   แล้วจะได้ไฟล์ `offset_new.json` ที่อัปเดต RVA / ON / OFF / hook / speed ให้อัตโนมัติ
    (หัวข้อ `native` จะถูกคัดลอกมาครบเหมือนเดิม — ไม่ต้องแก้)
 3. ตรวจไฟล์ (ถ้ามี `ORIG-CHANGED` ให้ดู `finder/site-notes.md` ว่า ON word ยังใช้ได้ไหม)
-4. เอา `config_new.json` ไปแทน `config.json` ใน repo นี้ (branch `main`) — ผ่านเว็บ GitHub:
+4. เอา `offset_new.json` ไปแทน `offset` ใน repo นี้ (branch `main`) — ผ่านเว็บ GitHub:
    **Add file → Upload files → เลือกไฟล์ → Commit changes**
-5. ผู้ใช้แอปแค่ปิด-เปิดแอปใหม่ (ต้องมีเน็ต) แอปจะดึง `config.json` ใหม่เอง — **ไม่ต้องลง APK ใหม่**
+5. ผู้ใช้แอปแค่ปิด-เปิดแอปใหม่ (ต้องมีเน็ต) แอปจะดึง `offset` ใหม่เอง — **ไม่ต้องลง APK ใหม่**
 
 > ถ้า finder ฟ้อง `CAVES` / `FLAGS` ไม่ผ่าน, มี `MISS`/`AMBIG` ที่แก้ไม่ได้, หรือต้องเปลี่ยนรูป stub/ฟีเจอร์ใหม่
 > → ต้องแก้ตัว patcher (`fast.cpp`) แล้ว build ใหม่ + อัปเดต `scen`/`native` (ดูหัวข้อถัดไป)
 
 ## อัปเดตตัว patcher (แก้ `fast.cpp` / เปลี่ยนฟีเจอร์)
 
-ไม่ต้อง build APK ใหม่เหมือนกัน — อัปเดตแค่ `scen` + `config.json`:
+ไม่ต้อง build APK ใหม่เหมือนกัน — อัปเดตแค่ `scen` + `offset`:
 
 1. แก้ `app/src/main/cpp/fast.cpp` แล้ว build `fast_arm64` / `fast_x86_64` (NDK r27c, ดู `.tmp_re` / skill `linerangers-patch-values`)
 2. รันบนเครื่องคอม (ที่ repo):
@@ -58,14 +58,14 @@ repo นี้เก็บไฟล์ที่แอป **212 X CHEAT** (LINE R
 
    สคริปต์จะรวม `app/native_bin/fast_arm64` + `fast_x86_64` เป็นไฟล์ `github/scen` ใหม่,
    คำนวณ `offset` + `size` + `sha256` ใหม่, อัปเดต `native.version` ตาม `versionCode` ใน
-   `app/build.gradle` แล้วเขียน `github/config.json`
-3. อัปโหลด `scen` และ `config.json` ขึ้น repo (branch `main`)
+   `app/build.gradle` แล้วเขียน `github/offset`
+3. อัปโหลด `scen` และ `offset` ขึ้น repo (branch `main`)
 4. ผู้ใช้แอปปิด-เปิดแอปใหม่ → แอปดาวน์โหลด config ใหม่ + เห็น `native.version` เปลี่ยน → ดาวน์โหลด binary ใหม่
    (ตรวจ sha256) แล้ว push ไป `/data/local/tmp/pon_fast` เอง
 
 > ถ้าต้องแก้โค้ด Java/UI (เช่น เพิ่มปุ่ม, เปลี่ยนหน้า, KeyAuth) ถึงจะต้อง build APK ใหม่
 
-## โครงสร้าง `config.json`
+## โครงสร้างไฟล์ `offset` (JSON)
 
 ```jsonc
 {

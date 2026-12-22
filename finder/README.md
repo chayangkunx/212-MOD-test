@@ -1,12 +1,12 @@
 # LINE Rangers — วิธีสแกนค่าจาก `libgame.so` ใหม่ (update finder)
 
 เมื่อเกม LINE Rangers อัปเดต ตัว patch engine ไม่เปลี่ยน — เปลี่ยนแค่ RVA / ON word / OFF word
-(บางที cave หรือ flag page ก็ขยับ) เครื่องมือนี้หาให้ในคำสั่งเดียว แล้วเขียน `config.json` ใหม่ให้เลย
+(บางที cave หรือ flag page ก็ขยับ) เครื่องมือนี้หาให้ในคำสั่งเดียว แล้วเขียน `offset` ใหม่ให้เลย
 
 - Baseline: LINE Rangers **12.4.5**, libgame.so md5 `6f4d779269b816464b1acd2d7442000a`
 - 28 แถว = 27 patch sites (17 ฟีเจอร์, id 10..47, คู่ even=ON / odd=OFF) + speed divisor
 - ต้องใช้ Python 3 (stdlib ล้วน ไม่ต้องลงแพ็กเกจเพิ่ม)
-- ค่าที่ได้ไปลง `config.json` ที่ root ของ repo → แอปดึงไปใช้เอง **ไม่ต้อง build APK ใหม่**
+- ค่าที่ได้ไปลง `offset` ที่ root ของ repo → แอปดึงไปใช้เอง **ไม่ต้อง build APK ใหม่**
   (ยกเว้นกรณี CAVES/FLAGS/รูป stub เปลี่ยน — ดูหัวข้อสุดท้าย)
 
 ## 1. Get the new libgame.so
@@ -20,11 +20,11 @@ md5sum libgame_new.so
 
 ไม่มีอุปกรณ์ต่อ: ขอ APK/libgame.so จากคนที่ดึงมา หรือโหลด XAPK
 
-## 2. Run the finder (อัปเดต config.json)
+## 2. Run the finder (อัปเดต offset)
 
 ```bash
 python finder/find_values.py libgame_new.so \
-  --config config.json --out-config config_new.json --game 12.5.0
+  --config offset --out-config offset_new.json --game 12.5.0
 ```
 
 (output เต็ม ๆ เก็บได้ด้วย `--json finder_new.json`; ดูตารางแบบ verify_table ด้วย `--emit-table`)
@@ -36,10 +36,10 @@ feature | old_rva | new_rva | delta | OFF(new) | ON(new) | status
 FOUND_OK=28/28
 CAVES: all 27 trampoline slots are zero-filled (usable)
 FLAGS: kFlagsRva 0x01f59d00..0x01f59e20 OK (...)
-config -> config_new.json (game 12.5.0, lib_md5 ...)
+config -> offset_new.json (game 12.5.0, lib_md5 ...)
 ```
 
-exit code 0 = หาเจอครบ 28/28 + CAVES/FLAGS ผ่าน + เขียน `config_new.json` แล้ว
+exit code 0 = หาเจอครบ 28/28 + CAVES/FLAGS ผ่าน + เขียน `offset_new.json` แล้ว
 
 `--out-config` จะอัปเดตให้ทั้งหมด:
 - `features[].pairs[]`: `off` = RVA ใหม่, `on` = ON word ใหม่, `orig` = คำสั่งเดิมใหม่
@@ -61,16 +61,16 @@ exit code 0 = หาเจอครบ 28/28 + CAVES/FLAGS ผ่าน + เข
 
 ## 3. เอา config ขึ้น GitHub
 
-ตรวจ `config_new.json` (โดยเฉพาะถ้ามี `ORIG-CHANGED`) แล้วเอาไปแทน `config.json` ที่ branch `main`:
+ตรวจ `offset_new.json` (โดยเฉพาะถ้ามี `ORIG-CHANGED`) แล้วเอาไปแทน `offset` ที่ branch `main`:
 
-- เว็บ: repo → **Add file → Upload files** → เลือก `config_new.json` แล้วเปลี่ยนชื่อเป็น `config.json` → **Commit changes**
+- เว็บ: repo → **Add file → Upload files** → เลือก `offset_new.json` แล้วเปลี่ยนชื่อเป็น `offset` → **Commit changes**
 - หรือ git:
 
   ```bash
-  git add config.json && git commit -m "values: LINE Rangers 12.5.0" && git push
+  git add offset && git commit -m "values: LINE Rangers 12.5.0" && git push
   ```
 
-แอปจะดึง `config.json` ใหม่ตอนเปิดแอปครั้งถัดไป (ต้องมีเน็ต) — **ไม่ต้องลง APK ใหม่**
+แอปจะดึง `offset` ใหม่ตอนเปิดแอปครั้งถัดไป (ต้องมีเน็ต) — **ไม่ต้องลง APK ใหม่**
 
 ## Widening a signature (AMBIG / MISS fix)
 

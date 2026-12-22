@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "game": "12.4.5",
+  "lib_md5": "6f4d779269b816464b1acd2d7442000a",
+  "updated": "2026-12-22",
+  "note": "ค่าโปร LINE Rangers สำหรับแอป 212 X CHEAT (โหลดอัตโนมัติจาก GitHub) - แก้ไฟล์นี้แล้วอัปเดตเกมไม่ต้องลง APK ใหม่",
+  "native": {
+    "version": 69,
+    "file": "scen",
+    "arm64": { "offset": 0, "size": 397968, "sha256": "5bed3dadf45d1ee70dbafd315bdd73d5b0e731a6dd46f7193d53925c86fda621" },
+    "x86_64": { "offset": 397968, "size": 382048, "sha256": "c71d685dccc97b618bf0eb3b5b4cd73ef814fe953929943e703668fde8528cfa" }
+  },
+  "flags": { "rva": "0x01f59d00", "version": 6 },
+  "speed": {
+    "rva": "0x01983bcc",
+    "normalWord": "0x72a7f1e8",
+    "base": 1.12,
+    "directorSpeedOff": "0x00000170",
+    "directorDtOff": "0x00000048",
+    "directorSingletonRva": "0x01f50770",
+    "words": ["0x72a7f1e8", "0x72a7e068", "0x72a7d3e8", "0x72a7c9e8", "0x72a7c9e8"]
+  },
+  "features": [
+    {
+      "onId": 10, "offId": 11, "title": "ออโต้ชนะ",
+      "pairs": [
+        { "off": "0x0195e1fc", "on": "0x529f4eae", "orig": "0x940df6dd" }
+      ]
+    },
+    {
+      "onId": 12, "offId": 13, "title": "ตายออโต้",
+      "pairs": [
+        { "off": "0x00cdc41c", "on": "0x52a95e88", "orig": "0x52b85908" }
+      ]
+    },
+    {
+      "onId": 14, "offId": 15, "title": "กันรายงาน PVP",
+      "pairs": [
+        { "off": "0x007319f8", "on": "0x6f000000", "orig": "0x006f666e" }
+      ]
+    },
+    {
+      "onId": 16, "offId": 17, "title": "ปล่อยตัวเร็ว",
+      "pairs": [
+        { "off": "0x00c8943c", "on": "0xd503201f", "orig": "0x1e200900" }
+      ]
+    },
+    {
+      "onId": 28, "offId": 29, "title": "อัพแร่รัวๆ",
+      "pairs": [
+        { "off": "0x00b93578", "on": "0xd503201f", "orig": "0x1e200900" }
+      ]
+    },
+    {
+      "onId": 18, "offId": 19, "title": "โจมตีแรง & ตีป้อม",
+      "pairs": [
+        { "off": "0x00ced5c4", "on": "0x5284e1f8", "orig": "0x1e390118" }
+      ]
+    },
+    {
+      "onId": 20, "offId": 21, "title": "ตีป้อมศัตรู",
+      "pairs": [
+        { "off": "0x00cc56fc", "on": "0x1e271008", "orig": "0x1e2e1000" }
+      ]
+    },
+    {
+      "onId": 22, "offId": 23, "title": "ศัตรูยืนนิ่ง",
+      "pairs": [
+        { "off": "0x00cdc38c", "on": "0x1e204000", "orig": "0x1e204100" }
+      ]
+    },
+    {
+      "onId": 24, "offId": 25, "title": "วิ่งเร็ว",
+      "pairs": [
+        { "off": "0x00b965a8", "on": "0x1e27d000", "orig": "0x1e204100" }
+      ]
+    },
+    {
+      "onId": 26, "offId": 27, "title": "เลือดบอส1%",
+      "pairs": [
+        { "off": "0x00b980a8", "on": "0x52a79400", "orig": "0x1e2e1000" }
+      ]
+    },
+    {
+      "onId": 32, "offId": 33, "title": "จรวดไม่มีดาเมจ",
+      "pairs": [
+        { "off": "0x00c6bf5c", "on": "0x52b88c28", "orig": "0x52a85688" }
+      ]
+    },
+    {
+      "onId": 34, "offId": 35, "title": "ศัตรูไม่ออก",
+      "pairs": [
+        { "off": "0x00b99014", "on": "0xd503201f", "orig": "0x1e3e1003" }
+      ]
+    },
+    {
+      "onId": 36, "offId": 37, "title": "ตีไกล",
+      "pairs": [
+        { "off": "0x00d08838", "on": "0x1e204000", "orig": "0x1e204100" },
+        { "off": "0x00d087c4", "on": "0xfc1c0fe8", "orig": "0xfc1c0fe8" }
+      ]
+    },
+    {
+      "onId": 38, "offId": 39, "title": "คริ 100%",
+      "pairs": [
+        { "off": "0x00cee080", "on": "0xd503201f", "orig": "0x36000600" }
+      ]
+    },
+    {
+      "onId": 40, "offId": 41, "title": "ตีโดน 100%",
+      "pairs": [
+        { "off": "0x00cedd54", "on": "0xd503201f", "orig": "0x37000b20" }
+      ]
+    },
+    {
+      "onId": 42, "offId": 43, "title": "จอกว้าง",
+      "pairs": [
+        { "off": "0x00c68590", "on": "0x1e2c1000", "orig": "0xbd41f260" }
+      ]
+    },
+    {
+      "onId": 44, "offId": 45, "title": "จรวดไม่มีคูลดาวน์",
+      "pairs": [
+        { "off": "0x00b937bc", "on": "0xd503201f", "orig": "0x1e200900" }
+      ]
+    },
+    {
+      "onId": 46, "offId": 47, "title": "วาปไปหน้าป้อม",
+      "pairs": [
+        { "off": "0x00b5f510", "on": "0x9400db33", "orig": "0x9400df23" },
+        { "off": "0x00b702b8", "on": "0x940097c9", "orig": "0x94009bb9" },
+        { "off": "0x00bda0c0", "on": "0x97fef047", "orig": "0x97fef437" },
+        { "off": "0x00c1d9e0", "on": "0x97fde1ff", "orig": "0x97fde5ef" },
+        { "off": "0x00c1df70", "on": "0x97fde09b", "orig": "0x97fde48b" },
+        { "off": "0x00b5f528", "on": "0x52800023", "orig": "0x2a1f03e3" },
+        { "off": "0x00b70440", "on": "0x52800023", "orig": "0x2a1f03e3" },
+        { "off": "0x00bda244", "on": "0x52800023", "orig": "0x2a1f03e3" },
+        { "off": "0x00c1da08", "on": "0x52800023", "orig": "0x2a1f03e3" },
+        { "off": "0x00c1df8c", "on": "0x52800023", "orig": "0x2a1f03e3" }
+      ]
+    }
+  ],
+  "hooks": [
+    { "onId": 10, "rva": "0x0195e1fc", "orig": "0x940df6dd", "on": "0x529f4eae", "bl": "0x01cdbd70", "tramp": "0x01ad44a0", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 12, "rva": "0x00cdc41c", "orig": "0x52b85908", "on": "0x52a95e88", "bl": "0x00000000", "tramp": "0x01ad44c8", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 16, "rva": "0x00c8943c", "orig": "0x1e200900", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x01ad5070", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 18, "rva": "0x00ced5c4", "orig": "0x1e390118", "on": "0x5284e1f8", "bl": "0x00000000", "tramp": "0x01ad5098", "legacyTramp": "0x00000000", "gate": 20 },
+    { "onId": 20, "rva": "0x00cc56fc", "orig": "0x1e2e1000", "on": "0x1e271008", "bl": "0x00000000", "tramp": "0x01ad6930", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 22, "rva": "0x00cdc38c", "orig": "0x1e204100", "on": "0x1e204000", "bl": "0x00000000", "tramp": "0x01ad6958", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 24, "rva": "0x00b965a8", "orig": "0x1e204100", "on": "0x1e27d000", "bl": "0x00000000", "tramp": "0x01ad2bb0", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 26, "rva": "0x00b980a8", "orig": "0x1e2e1000", "on": "0x52a79400", "bl": "0x00000000", "tramp": "0x01ad2bd8", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 28, "rva": "0x00b93578", "orig": "0x1e200900", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x01ad38f0", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 32, "rva": "0x00c6bf5c", "orig": "0x52a85688", "on": "0x52b88c28", "bl": "0x00000000", "tramp": "0x01ad3918", "legacyTramp": "0x00000000", "gate": -3 },
+    { "onId": 34, "rva": "0x00b99014", "orig": "0x1e3e1003", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x007d6800", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 36, "rva": "0x00d08838", "orig": "0x1e204100", "on": "0x1e204000", "bl": "0x00000000", "tramp": "0x007d6aa8", "legacyTramp": "0x00000000", "gate": 99 },
+    { "onId": 36, "rva": "0x00d087c4", "orig": "0xfc1c0fe8", "on": "0xfc1c0fe8", "bl": "0x00000000", "tramp": "0x007d6ae0", "legacyTramp": "0x00000000", "gate": -1 },
+    { "onId": 38, "rva": "0x00cee080", "orig": "0x36000600", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x007d6900", "legacyTramp": "0x007d6850", "gate": 19 },
+    { "onId": 40, "rva": "0x00cedd54", "orig": "0x37000b20", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x007d6a68", "legacyTramp": "0x007d6878", "gate": 20 },
+    { "onId": 42, "rva": "0x00c68590", "orig": "0xbd41f260", "on": "0x1e2c1000", "bl": "0x00000000", "tramp": "0x007d68a0", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 44, "rva": "0x00b937bc", "orig": "0x1e200900", "on": "0xd503201f", "bl": "0x00000000", "tramp": "0x007d6978", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00b5f510", "orig": "0x9400df23", "on": "0x9400db33", "bl": "0x00000000", "tramp": "0x007d6af8", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00b702b8", "orig": "0x94009bb9", "on": "0x940097c9", "bl": "0x00000000", "tramp": "0x007d6b20", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00bda0c0", "orig": "0x97fef437", "on": "0x97fef047", "bl": "0x00000000", "tramp": "0x007d6b48", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00c1d9e0", "orig": "0x97fde5ef", "on": "0x97fde1ff", "bl": "0x00000000", "tramp": "0x007d6b70", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00c1df70", "orig": "0x97fde48b", "on": "0x97fde09b", "bl": "0x00000000", "tramp": "0x007d6b98", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00b5f528", "orig": "0x2a1f03e3", "on": "0x52800023", "bl": "0x00000000", "tramp": "0x007d6bc0", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00b70440", "orig": "0x2a1f03e3", "on": "0x52800023", "bl": "0x00000000", "tramp": "0x007d6850", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00bda244", "orig": "0x2a1f03e3", "on": "0x52800023", "bl": "0x00000000", "tramp": "0x007d6878", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00c1da08", "orig": "0x2a1f03e3", "on": "0x52800023", "bl": "0x00000000", "tramp": "0x007d68c8", "legacyTramp": "0x00000000", "gate": -2 },
+    { "onId": 46, "rva": "0x00c1df8c", "orig": "0x2a1f03e3", "on": "0x52800023", "bl": "0x00000000", "tramp": "0x007d6940", "legacyTramp": "0x00000000", "gate": -2 }
+  ],
+  "legacy": [
+    { "rva": "0x00b51c0c", "orig": "0x94011174", "retiredOn": "0x00000000" },
+    { "rva": "0x00b5d074", "orig": "0x9400e45a", "retiredOn": "0x00000000" },
+    { "rva": "0x00b6b13c", "orig": "0x9400ac28", "retiredOn": "0x00000000" },
+    { "rva": "0x00bda5ec", "orig": "0x97feeefc", "retiredOn": "0x00000000" },
+    { "rva": "0x00c1d9a8", "orig": "0x97fde20d", "retiredOn": "0x00000000" },
+    { "rva": "0x00b953e0", "orig": "0x1e201900", "retiredOn": "0x1e2e1000" }
+  ]
+}
