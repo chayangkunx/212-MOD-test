@@ -1,387 +1,211 @@
-{
-  "version": 1,
-  "note": "รายการฟังก์ชันของเมนู 212 X CHEAT (โหลดอัตโนมัติจาก server) - เพิ่ม/แก้ฟังก์ชัน โหมดออโต้ หรือข้อความที่นี่แล้วเปิดแอปใหม่ ไม่ต้อง build APK",
-  "functions": [
-    {
-      "onId": 10,
-      "title": "ออโต้ชนะ",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/trophy.png"
-    },
-    {
-      "onId": 12,
-      "title": "ตายออโต้",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/skull.png"
-    },
-    {
-      "onId": 14,
-      "title": "กันรายงาน PVP",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/shield.png"
-    },
-    {
-      "onId": 16,
-      "title": "ปล่อยตัวเร็ว",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/fast-forward.png"
-    },
-    {
-      "onId": 28,
-      "title": "อัพแร่รัวๆ",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/diamond.png"
-    },
-    {
-      "onId": 18,
-      "title": "โจมตีแรง & ตีป้อม",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/sword.png"
-    },
-    {
-      "onId": 20,
-      "title": "ตีป้อมศัตรู",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/castle.png"
-    },
-    {
-      "onId": 22,
-      "title": "ศัตรูยืนนิ่ง",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/snowflake.png"
-    },
-    {
-      "onId": 24,
-      "title": "วิ่งเร็ว",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/running.png"
-    },
-    {
-      "onId": 26,
-      "title": "เลือดบอส1%",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/heart-with-pulse.png"
-    },
-    {
-      "onId": 32,
-      "title": "จรวดไม่มีดาเมจ",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/rocket--v1.png"
-    },
-    {
-      "onId": 34,
-      "title": "ศัตรูไม่ออก",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/no-entry.png"
-    },
-    {
-      "onId": 36,
-      "title": "ตีไกล",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/resize-horizontal.png"
-    },
-    {
-      "onId": 38,
-      "title": "คริ 100%",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/explosion.png"
-    },
-    {
-      "onId": 40,
-      "title": "ตีโดน 100%",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/accuracy.png"
-    },
-    {
-      "onId": 42,
-      "title": "จอกว้าง",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/full-screen.png"
-    },
-    {
-      "onId": 44,
-      "title": "จรวดไม่มีคูลดาวน์",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/timer.png"
-    },
-    {
-      "onId": 46,
-      "title": "วาปไปหน้าป้อม",
-      "icon": "https://img.icons8.com/ios-filled/96/ffffff/portal.png"
-    }
-  ],
-  "auto": [
-    {
-      "title": "สเตจพิเศษ",
-      "ids": [
-        12,
-        16,
-        28,
-        18,
-        24
-      ]
-    },
-    {
-      "title": "สเตจจุติ",
-      "ids": [
-        26,
-        16,
-        28,
-        18,
-        24,
-        34
-      ]
-    },
-    {
-      "title": "โหมด PVP",
-      "ids": [
-        28,
-        18,
-        24,
-        12,
-        14,
-        20,
-        32
-      ]
-    },
-    {
-      "title": "สเตจหลัก",
-      "ids": [
-        12,
-        16,
-        28,
-        18,
-        24,
-        20
-      ]
-    },
-    {
-      "title": "กิลด์เรด",
-      "ids": [
-        16,
-        28,
-        18,
-        24,
-        34
-      ]
-    },
-    {
-      "title": "อีเว้นท์เรด",
-      "ids": [
-        16,
-        28,
-        18,
-        24,
-        34
-      ]
-    },
-    {
-      "title": "หอคอย ปกติ",
-      "ids": [
-        12
-      ]
-    },
-    {
-      "title": "หอคอยบอส",
-      "ids": [
-        16,
-        36,
-        18,
-        22
-      ]
-    }
-  ],
-  "detail": {
-    "title": "รายละเอียดเมนู",
-    "body": "เกม: LINE RANGERS 12.4.5\nผู้พัฒนา: 212 X CHEAT\n\nการใช้งาน:\n- เปิดเมนู เลือกฟังก์ชัน แล้วค่อยเปิดเกม\n- แตะที่ช่อง CheckBox เพื่อเปิด/ปิดฟังก์ชัน\n- บน Emulator (MuMu) แนะนำให้ติ๊กฟังก์ชันก่อนเข้าเล่นเกม\n- หน้า AUTO COMBO: แตะโหมดสเตจ (สเตจพิเศษ / PVP / กิลด์เรด ฯลฯ) เพื่อเปิดชุดฟังก์ชันให้อัตโนมัติ แตะซ้ำเพื่อปิดทั้งหมด\n- เร่งความเร็วเกม: ลากสไลด์บาร์ 1-5 ในหน้า ฟังชั่น\n- ปุ่ม − (สีเขียว) มุมซ้ายล่าง: ย่อเมนูเป็นไอคอนลอย\n- ปุ่ม ✕ (สีแดง) มุมซ้ายล่าง: ปิดเมนูและคืนค่าเดิม"
-  },
-  "ui": {
-    "tabFunc": "ฟังชั่น",
-    "tabAuto": "ปรับออโต้",
-    "tabDetail": "รายละเอียด",
-    "tabUi": "ตั้งค่า UI",
-    "sectionFunc": "เมนูฟาร์ม PVP",
-    "sectionSpeed": "เร่งความเร็วเกม",
-    "sectionAuto": "AUTO COMBO (โหมดออโต้)",
-    "speedLabel": "เร่งความเร็วเกม: {value}",
-    "speedNormal": "1x (ปกติ)",
-    "speedTimes": "{n}x"
-  },
-  "beta": {
-    "functions": [
-      {
-        "onId": 60,
-        "title": "ออโต้บอส",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 62,
-        "title": "เลือดไม่ลด",
-        "section": "beta"
-      },
-      {
-        "onId": 64,
-        "title": "คูลดาวน์ 0 วิ",
-        "section": "beta"
-      },
-      {
-        "onId": 66,
-        "title": "กันแบน",
-        "section": "beta"
-      },
-      {
-        "onId": 68,
-        "title": "ไอเทมไม่ลด",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 70,
-        "title": "ตีทะลุกำแพง",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 72,
-        "title": "สกิลไม่กินมานา",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 74,
-        "title": "เงิน x2",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 76,
-        "title": "EXP x2",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 78,
-        "title": "วาปหน้าบอส",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 80,
-        "title": "ล็อกเวลาสเตจ",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 82,
-        "title": "กันดีบัฟ",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 84,
-        "title": "แรงค์แรงสุด",
-        "section": "beta"
-      },
-      {
-        "onId": 86,
-        "title": "ตีป้อมไว",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 88,
-        "title": "รีเซ็ตคูลดาวน์",
-        "section": "beta"
-      },
-      {
-        "onId": 90,
-        "title": "กันสตั้น",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 92,
-        "title": "เรียกบอสไว",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 94,
-        "title": "สเตจไม่จบ",
-        "section": "beta"
-      },
-      {
-        "onId": 96,
-        "title": "กันดาเมจจรวด",
-        "section": "beta"
-      },
-      {
-        "onId": 98,
-        "title": "ศัตรูไม่เกิด",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 100,
-        "title": "วิ่งทะลุ",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 102,
-        "title": "ตีไกลสุด",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 104,
-        "title": "คริ x3",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 106,
-        "title": "เลือดเต็มตลอด",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 108,
-        "title": "กันรีพอร์ตแรงค์",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 110,
-        "title": "ไอเทมดรอป x5",
-        "section": "ฟีเจอร์ใหม่"
-      },
-      {
-        "onId": 112,
-        "title": "กันคูลดาวน์สกิล",
-        "section": "ทดลอง"
-      },
-      {
-        "onId": 114,
-        "title": "สปีดเกม x3",
-        "section": "ทดลอง"
-      }
-    ],
-    "auto": [
-      {
-        "title": "โหมดทดลอง A",
-        "ids": [
-          60,
-          62,
-          64,
-          66,
-          68
-        ]
-      },
-      {
-        "title": "โหมดทดลอง B",
-        "ids": [
-          66,
-          68,
-          70,
-          72,
-          74
-        ]
-      },
-      {
-        "title": "สเตจทดสอบ",
-        "ids": [
-          72,
-          74,
-          76,
-          78
-        ]
-      },
-      {
-        "title": "บอสทดสอบ",
-        "ids": [
-          78,
-          80,
-          82,
-          84,
-          86
-        ]
-      },
-      {
-        "title": "PVP ทดสอบ",
-        "ids": [
-          84,
-          86,
-          88,
-          90
-        ]
-      }
-    ]
-  }
-}
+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
+GE9GiPaLEb0bwgJIvpRFmcVSIz4cdosPppph5
+3gHBcjdMzpAjCCf5DGCzKBYG1BkplqsFUuQq2PKtFbtqhK63k6g28s3255hJY5xAAznzuFhKN/D/AK5SPVGqf8uy0Zu0AJRys
+Tzq17ounNinfN5d/yAbFOK+zKF0CI4tfqMZCPi9W+8k5TnoxZXLjg9kiUVlCFF/9
+V/2KQUSesJ+5N+ut2YsAIjlGq4uDTsGbsbNjtiA88JdAbvlpSnLzLT+iB8D6
+ACn1YazOdVVR1ibss5rLwDxqUQf/89j136I712E0dHVgXbpkr84XTG8jbVSBZFF1YcbNiifjli4wS0
+SP/djnC+41YFSGW0Xj96AgPq22tE4kJhctAZPENBLChDiNITbiRkzzLCVdnXbPuZollAI28DSon
+ouRn3MduavNKgdQ+3k/B4Sl38ZqtTq89+tHFivYjeXPMMHSKubJkuv0VUFVesP0jksMAejZObjK
+MAdvCRmN6BPhqujPoMIGv2/jG/juGLcZWyImtpgDMVCyomu
+SrynwtwNUluEaDhve26fO9Iw8MayEd6dWFeB5lh8qyIbMp
+3DeG30gq4r2dJbV1p8beyGjUi7BZMuQXWdj2N2
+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
+jGMzJ7NyRRjiK5KOJhyh4yunZadsSKdQkSHv1
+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
+6q7kj+P8khDWbknnA+I8zjTOP0pMF5GkIcpg3I
+A0TuWHBc30WiVOuaxjChdWCEIc5tWYa9ibDQkduxOrgTLVmvIVpfh9Obedj/x536mz4CTBt
+edCK3f3sCAYkjJYkq0hb/Ypgb/5Lz3pO698fh
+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
+1UYsRGH0HgNVtlfCVMudSTqJgZuEh9rKEhCuC
+KWrLGZpwWsajbw72xpqCPgS3rTB5JcpUpPCxflnSy/GqJcWCzU95nayTDGzQMEoTdSdAo83SlUYg/7kJUpwroc8rIgF
+hUT8KmcGjTuNvfI5EDBEDWe9rnu5Y/C77AY/o3KQZ06kJkPyuUr+VEhz76KEyfY/k6asnyyL
+Ydb8tC3+3fS5SuXAC8ELmXnZpaLFw/bdLk3sJj8Z2THqnhv
+53mMIHdslXvivDXQEWDZwGLjAgjMK3KdSGxsEE8bZGG7B8CtH8kwDaxpIGJmljQez7iFlMq3SHgmGEQI0J64m+3qOxOm
+2zN8nWvoAymR9vmBV5zv0Xg/7GqtORYBMSk93AKToaczh
+jkzDXHlu2VjyEXvOg50PkgRWh+5F58w9ViGXyc6rKq+wjBVT2p+k7gI2ITuLq
+iX/pJ8xSaiX0Q6BMbqEfUg5E52C+sNcd/2+kyEfsL
+yBIxEVEKrBFR4EU4zhVwsdnqClDo0+08jOnjFVNFOfgA2x6ptJK00OuVki9SvtO7Y1l5+f0ydjC7ClnMxJKVDtPkM
+xXNobiRMpg9tnWbblt7rXNQI0nQShbw44ARykgW0SShA57gh01h9AP3yUTW/jwvSg+tfFwVTOmxAAL
+Z+wt8HhCTX9akhW39DyU9GydhzeGCRccSY6A6vFTsrNHJCX2R5AghszHhXr7Y9RDZxmdYgBc1XwT3oYesMdwckzE
+b2pp3b9SZb3YN9AyK7Ho8prbBfb/GUR88FXvwK/cH8H1Od0mw7vjrbKnZvpqzgF
+NFdeFx8WuTqEDLRgjX0krDiV34JThXo7sKyQEeQ1YGVbR8e3UT9rhEBbOYZ6MPyZFS3xhgWvaJhXSpiDv5v38dbFNCv9VK4
+TQSpmIKZmyylIUhIt3V8n+DbmpCSIqaSCje9kLPGF6h0uNBIrx+2SL3bAgG8Ul2y60QNJMD8LeVBVkuMNlkH747LDUm0kJ
+k+mxo5+WgSEZBhDBXXmcb2qkQ1qDTDBdVE9btmZS8eJNO
+DgX1eIVivgFOMdnq7eKM6Zxp7yeM2+BSoTNpyfGRZD+QZBjuBKURMKJjDczW2j/y/kNAxeLImEa/MO7d7AbxaHnyPRHF
+Q0rYRw+p7SeBGdNQpOnStk4e+RbbHJpwHyrWQ4xqiopO
+A+HatSiP5Jrbg9q58dmSyfaLrXRkYBRpgnAXtTAiB3mgucJr
+BDg1Xs1J6dB0ZshLBahM6Yq6WD6NHXLHdAurQ9+7iJewJt7EG7+QI08Xv3Ol
+3BVu2mSwkbVA3liPACQ0Ao3JU0MaKxtNYeyXhvM27D2zugimnOeFttf0BdsqPyyrQelBo/gB4np7w9M
+RzSYotpJr//DJYgCB1c8tlbVF1ZOdZ6F78D1ua6b2f
+eSIfgoPoxwAdybOMqxBLMzEb/IbY/cS+RO7lQDaKomjhISbpRyw
+40T0luAEAE+E/i86DKmYzLR3nia2h68tVr6vLwIkWoOXqLP5/Gd3/YVId1LKWq42+ECND8Ke/tkHXbzgA73jZxp/gJLuTQ
+BkkayZaypAH+zv/jF6qzFmtAywRFVFEAsFo9JuzF4l6ffknUPCUSZP/kSchUkv9SlPISpGQeXl2qGQd/0
+3X2E0ScKh15oAZDLLE/MRTGmMAfPS7sxsqkRzxXauYAR3XmOD9/Gbn5FGJ/xM
+sG/acuarWyXKz7P+qVJY4pXlEeaw==
